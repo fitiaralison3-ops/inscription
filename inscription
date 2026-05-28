@@ -1,0 +1,584 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+struct student
+{
+    char nom[50];
+    char prenoms[100];
+    char birthday[11];
+    char adresse[100];
+    char niveau[5];
+};
+
+int nombre ( )
+    {
+        int n;
+        printf ("Entrez le nombre d'étudiants que vous voulez inscrire\nNombre=");
+        scanf ("%d",&n);
+        return (n);
+    }
+
+void remplissage (struct student u[ ], int n ) // Mameno an'ilay fichier initiale
+    {   
+        int i;
+        FILE *fichier;
+        FILE *niv_1;
+        FILE *niv_2;
+        FILE *niv_3;
+        FILE *niv_4;
+        FILE *niv_5;
+        
+        fichier=fopen ("inscription.txt","a");
+        niv_1=fopen ("L1.txt","a");
+        niv_2=fopen ("L2.txt", "a");
+        niv_3=fopen ("L3.txt", "a");
+        niv_4=fopen ("M1.txt","a");
+        niv_5=fopen ("M2.txt", "a");
+        
+        if (fichier == NULL || niv_1== NULL || niv_2 == NULL || niv_3 ==NULL || niv_4==NULL || niv_5==NULL ) // atao vitan'ny fopen
+          {
+              printf("Erreur ouverture fichier\n");
+              return;
+          } 
+        for (i=0;i<n;i++)
+            {
+                printf ("\nEntrez les données de l'étudiant %d:\n",i+1); 
+                printf ("Nom:");
+                scanf ("%s", u[i].nom);
+
+                printf ("Prénoms:");
+                scanf("%s", u[i].prenoms);
+
+                printf("Date de naissance:");
+                scanf ("%s",u[i].birthday);
+
+                printf ("Adresse:");
+                scanf ("%s", u[i].adresse);
+                
+		printf ("Niveau:");
+                scanf ("%s", u[i].niveau);
+                
+		fprintf (fichier, "%s | %s | %s | %s | %s \n", u[i].nom, u[i].prenoms, u[i].birthday, u[i].adresse, u[i].niveau);
+		
+		if (u[i].niveau[0] == 'L' && u[i].niveau[1] == '1' && u[i].niveau[2] == '\0')
+		  {
+		      fprintf (niv_1, "%s | %s | %s | %s | %s \n", u[i].nom, u[i].prenoms, u[i].birthday, u[i].adresse, u[i].niveau);
+		  }
+	      else if (u[i].niveau[0]=='L' && u[i].niveau[1] == '2' && u[i].niveau[2]=='\0')
+	          {
+	              fprintf (niv_2, "%s | %s | %s | %s | %s \n", u[i].nom, u[i].prenoms, u[i].birthday, u[i].adresse, u[i].niveau);
+	          }
+	      else if (u[i].niveau[0]=='L'  && u[i].niveau[1] == '3' && u[i].niveau[2]=='\0')
+	          {
+	              fprintf (niv_3, "%s | %s | %s | %s | %s \n", u[i].nom, u[i].prenoms, u[i].birthday, u[i].adresse, u[i].niveau);
+	          }
+	      else if (u[i].niveau[0]=='M' && u[i].niveau[1] == '1' && u[i].niveau[2]=='\0')
+	          {
+	              fprintf (niv_4, "%s | %s | %s | %s | %s \n", u[i].nom, u[i].prenoms, u[i].birthday, u[i].adresse, u[i].niveau);
+	          }
+	      else if (u[i].niveau[0]=='M' && u[i].niveau[1] == '2' && u[i].niveau[2]=='\0')
+	          {
+	              fprintf (niv_5, "%s | %s | %s | %s | %s \n", u[i].nom, u[i].prenoms, u[i].birthday, u[i].adresse, u[i].niveau);
+	          }
+            }
+        fclose (fichier);
+        fclose (niv_1);
+        fclose (niv_2);
+        fclose (niv_3);
+        fclose (niv_4);
+        fclose (niv_5);
+    }
+
+void lecture (struct student u[ ], int *n)
+  {
+      FILE *fichier;
+      fichier=fopen ("inscription.txt","r");
+      if (fichier == NULL) 
+        { 
+            *n = 0; 
+            return; 
+        }
+      *n = 0;
+      while (fscanf(fichier, "%s | %s | %s | %s | %s\n",u[*n].nom, u[*n].prenoms, u[*n].birthday, u[*n].adresse, u[*n].niveau) == 5)
+        {
+            (*n)++;
+        }
+      fclose (fichier);
+  }
+  
+  void sauvegarde (struct student u[ ], int n, char  *origine, char *L1, char *L2, char *L3, char *M1, char *M2) // Mameno an'ilay fichier initiale
+    {   
+        int i;
+        FILE *fichier;
+        FILE *niv_1;
+        FILE *niv_2;
+        FILE *niv_3;
+        FILE *niv_4;
+        FILE *niv_5;
+        
+        fichier=fopen (origine,"w");
+        niv_1=fopen (L1,"w");
+        niv_2=fopen (L2, "w");
+        niv_3=fopen (L3, "w");
+        niv_4=fopen (M1,"w");
+        niv_5=fopen (M2, "w");
+        
+        if (fichier == NULL || niv_1== NULL || niv_2 == NULL || niv_3 ==NULL || niv_4==NULL || niv_5==NULL ) // atao vitan'ny fopen
+          {
+              printf("Erreur ouverture fichier\n");
+              return;
+          }
+        for (i = 0; i < n; i++)   
+          { 
+		fprintf (fichier, "%s | %s | %s | %s | %s \n", u[i].nom, u[i].prenoms, u[i].birthday, u[i].adresse, u[i].niveau);
+		
+		if (u[i].niveau[0] == 'L' && u[i].niveau[1] == '1' && u[i].niveau[2] == '\0')
+		  {
+		      fprintf (niv_1, "%s | %s | %s | %s | %s \n", u[i].nom, u[i].prenoms, u[i].birthday, u[i].adresse, u[i].niveau);
+		  }
+	      else if (u[i].niveau[0]=='L' && u[i].niveau[1] == '2' && u[i].niveau[2]=='\0')
+	          {
+	              fprintf (niv_2, "%s | %s | %s | %s | %s \n", u[i].nom, u[i].prenoms, u[i].birthday, u[i].adresse, u[i].niveau);
+	          }
+	      else if (u[i].niveau[0]=='L'  && u[i].niveau[1] == '3' && u[i].niveau[2]=='\0')
+	          {
+	              fprintf (niv_3, "%s | %s | %s | %s | %s \n", u[i].nom, u[i].prenoms, u[i].birthday, u[i].adresse, u[i].niveau);
+	          }
+	      else if (u[i].niveau[0]=='M' && u[i].niveau[1] == '1' && u[i].niveau[2]=='\0')
+	          {
+	              fprintf (niv_4, "%s | %s | %s | %s | %s \n", u[i].nom, u[i].prenoms, u[i].birthday, u[i].adresse, u[i].niveau);
+	          }
+	      else if (u[i].niveau[0]=='M' && u[i].niveau[1] == '2' && u[i].niveau[2]=='\0')
+	          {
+	              fprintf (niv_5, "%s | %s | %s | %s | %s \n", u[i].nom, u[i].prenoms, u[i].birthday, u[i].adresse, u[i].niveau);
+	          }
+            }
+        fclose (fichier);
+        fclose (niv_1);
+        fclose (niv_2);
+        fclose (niv_3);
+        fclose (niv_4);
+        fclose (niv_5);
+    }        
+
+// Trier par nom
+void tri_nom (struct student u[], int n)
+  {   
+      int i, j;
+      struct student tmp;
+      for (i=0;i<n-1;i++)
+        {
+            for (j=0;j<n-1-i;j++)
+              {
+                int k = 0;
+                while (u[j].nom[k] != '\0' && u[j+1].nom[k] != '\0')
+                  {
+                    if (u[j].nom[k] != u[j+1].nom[k])
+                        {
+                            break;
+                        }
+                    k++;
+                }
+                  if (u[j].nom[k] > u[j+1].nom[k])
+                  {
+                      tmp=u[j];
+                      u[j] = u[j+1];
+                      u[j+1] = tmp;
+                  }
+              }
+        }
+      sauvegarde (u, n,"inscription_par_nom.txt","L1_par_nom.txt","L2_par_nom.txt","L3_par_nom.txt","M1_par_nom.txt", "M2_par_nom.txt");
+  }
+    
+//Tri par prénom
+void tri_prenom (struct student u[ ], int n)
+  {
+      int i, j;
+      struct student tmp;
+      for (i=0; i<n-1;i++)
+        {
+            for (j=0;j<n-1-i;j++)
+              {
+                  int k=0;
+                  while (u[j].prenoms[k] !='\0' && u[j+1].prenoms[k] !='\0')
+                    {
+                        if (u[j].prenoms[k] != u[j+1].prenoms[k])
+                          {
+                              break;
+                          }
+                        k++;
+                    }
+                        if (u[j].prenoms[k] > u[j+1].prenoms[k])
+                            {
+                                tmp=u[j];
+                                u[j]=u[j+1];
+                                u[j+1]=tmp;
+                            }
+              }
+        }
+      sauvegarde (u, n, "inscription_par_prenom.txt", "L1_par_prenom.txt", "L2_par_prenom.txt", "L3_par_prenom.txt", "M1_par_prenom.txt", "M2_par_prenom.txt");
+  }
+  
+  //Tri par date de naissance
+  void tri_birthday (struct student u[ ], int n)
+    {
+      int i, j, k, m, d;
+      struct student tmp;
+      for (i=0;i<n-1;i++)
+        {
+            for (j=0;j<n-1-i;j++)
+              {
+                  //On compare d'abord l'année
+                      for (k=6;k<=9;k++)
+                        {      
+                          if (u[j].birthday[k] < u[j+1].birthday[k])
+                            {
+                              break;
+                            }
+                          else if (u[j].birthday[k] > u[j+1].birthday[k])
+                            {
+                              tmp = u[j];
+                              u[j] = u[j+1];
+                              u[j+1]= tmp;
+                            }
+                          else if (u[j].birthday[k] == u[j+1].birthday[k])
+                            {
+                              // on compare les mois quand l'année est pareil
+                              for (m=3;m<=4;m++)
+                                { 
+                                  if (u[j].birthday[m] < u[j+1].birthday[m])
+                                    {
+                                      break;
+                                    }
+                                  else if(u[j].birthday[m] > u[j+1].birthday[m])
+                                    {
+                                      tmp = u[j];
+                                      u[j] = u[j+1];
+                                      u[j+1] = tmp;
+                                    }
+                                  else if (u[j].birthday[m] == u[j+1].birthday[m])
+                                    {
+                                      // On compare les jours
+                                      for (d=0;d<=1;d++)
+                                        {
+                                          if (u[j].birthday[d] < u[j+1].birthday[d])
+                                            {
+                                              break;
+                                            }
+                                        else if(u[j].birthday[d] > u[j+1].birthday[d])
+                                          {
+                                            tmp = u[j];
+                                            u[j] = u[j+1];
+                                            u[j+1] = tmp;
+                                          }                                       
+                                      }
+                                    }
+                                }
+                            }
+                      }
+              }
+        }
+      sauvegarde (u,n,"inscription_par_birthday.txt", "L1_par_birthday.txt", "L2_par_birthday.txt", "L3_par_birthday.txt", "M1_par_birthday.txt", "M2_par_birthday.txt");
+    }
+  
+//Tri par adresse
+void tri_adresse (struct student u[ ], int n)
+  {
+      int i, j;
+      struct student tmp;
+      for (i=0; i<n-1;i++)
+        {
+            for (j=0;j<n-1-i;j++)
+              {
+                  int k=0;
+                  while (u[j].adresse[k] !='\0' && u[j+1].adresse[k] !='\0')
+                    {
+                        if (u[j].adresse[k] != u[j+1].adresse[k])
+                          {
+                              break;
+                          }
+                        k++;
+                    }
+                        if (u[j].adresse[k] > u[j+1].adresse[k])
+                            {
+                                tmp=u[j];
+                                u[j]=u[j+1];
+                                u[j+1]=tmp;
+                            }
+              }
+        }
+      sauvegarde (u,n,"inscription_par_adresse.txt", "L1_par_adresse.txt", "L2_par_adresse.txt", "L3_par_adresse.txt", "M1_par_adresse.txt", "M2_par_adresse.txt");
+  }
+  
+//supprimer un étudiant
+void supprimer (struct student u[ ], int *n)
+  {
+      int i, j,k;
+      int place=-1;
+      char name[50];
+      printf ("Entrez le nom de l'étudiant à supprimer: ");
+      scanf ("%s", name);
+      for (i=0;i<*n;i++)
+        {
+          k=0;
+          while (name[k] != '\0' && u[i].nom[k] != '\0')
+            {
+                if (name[k] != u[i].nom[k])
+                  {
+                    break;
+                  }
+                k++;
+            }
+                if (name[k] == '\0' && u[i].nom[k] == '\0')
+                  {
+                      place=i;
+                      break;
+                  }
+        }
+      if (place==-1)
+        {
+            printf ("Etudiant non trouvé. \n");
+            return;
+        }
+      else
+        {
+          for (j=place;j<*n-1;j++)
+            {
+                u[j]=u[j+1];
+            }
+          (*n)--;
+        }
+      sauvegarde (u, *n, "inscription.txt" , "L1.txt", "L2.txt","L3.txt","M1.txt","M2.txt");
+  }
+
+// Modifier un étudiant
+void modifier (struct student u[ ], int n)
+  {
+      int i,k, place;
+      char name[50];
+      place =-1;
+      printf ("Entrez le nom de l'étudiant à modifier: ");
+      scanf ("%s", name);
+      for (i=0;i<n;i++)
+        {
+          k=0;        
+          while (name[k] != '\0' && u[i].nom[k] != '\0')
+            {
+              if (name[k] != u[i].nom[k])
+                {
+                  break;
+                }
+              k++;
+            }
+          if (name[k] == '\0' && u[i].nom[k]=='\0')
+            {
+                place=i;
+                break;
+            }
+        }
+      if (place== -1)
+        {
+            printf ("Etudiant non trouvé\n");
+            return;
+        }
+      else
+        {
+          printf ("Entrez les nouvelles données de l'étudiant\n");
+          printf ("Nom: ");
+          scanf ("%s", u[place].nom);
+          printf ("Prénom: ");
+          scanf ("%s", u[place].prenoms);
+          printf ("Date de naissance: ");
+          scanf ("%s", u[place].birthday);
+          printf ("Adresse: ");
+          scanf ("%s", u[place].adresse);
+          printf ("Niveau: ");
+          scanf ("%s", u[place].niveau);
+          sauvegarde(u, n, "inscription.txt","L1.txt","L2.txt", "L3.txt", "M1.txt", "M2.txt");
+          printf ("Modification réussie");
+        }
+  }
+
+// recherche 
+void recherche (struct student u[ ], int n)
+  {
+    int i, k;
+    int place;
+    int x=0;
+    place = 0;
+    char find[100];
+    printf ("Entrez votre recherche: \n");
+    scanf ("%s", find);
+    for (i=0; i<n;i++)
+      { 
+        place=0;
+        k=0;  // on initialise à chaque étudiant
+        // Comparer avec le nom
+        while (find[k] != '\0' && u[i].nom[k] != '\0')
+          {
+            if (find[k] != u[i].nom[k] )
+              {
+                break;
+              }
+            k++;
+          }
+      if (find[k] == '\0' && u[i].nom[k] == '\0')
+        {
+            place=1;
+        }
+      // Comparer avec prénom
+      k=0;
+        while (find[k] != '\0' && u[i].prenoms[k] != '\0')
+          {
+            if (find[k] != u[i].prenoms[k] )
+              {
+                break;
+              }
+            k++;
+          }
+      if (find[k] == '\0' && u[i].prenoms[k] == '\0')
+        {
+            place=1;
+        }
+      // Comparer avec la date de naissance
+      k=0;
+        while (find[k] != '\0' && u[i].birthday[k] != '\0')
+          {
+            if (find[k] != u[i].birthday[k] )
+              {
+                break;
+              }
+            k++;
+          }
+      if (find[k] == '\0' && u[i].birthday[k] == '\0')
+        {
+            place=1;
+        }
+      // Comparer avec adresse
+      k=0;
+        while (find[k] != '\0' && u[i].adresse[k] != '\0')
+          {
+            if (find[k] != u[i].adresse[k] )
+              {
+                break;
+              }
+            k++;
+          }
+      if (find[k] == '\0' && u[i].adresse[k] == '\0')
+        {
+            place=1;
+        }
+    // Comparer  avec niveau
+        k=0;
+        while (find[k] != '\0' && u[i].niveau[k] != '\0')
+          {
+            if (find[k] != u[i].niveau[k] )
+              {
+                break;
+              }
+            k++;
+          }
+      if (find[k] == '\0' && u[i].niveau[k] == '\0')
+        {
+            place=1;
+        }
+      
+    if (place ==1)
+      { 
+          x=1;
+          printf ("Voici les résultats\n");
+          printf ("%s | %s | %s | %s | %s\n", u[i].nom, u[i].prenoms, u[i].birthday,u[i].adresse, u[i].niveau);
+      }
+    }
+      if (x == 0)
+    {
+        printf("Aucun étudiant trouvé.\n");
+    }
+  }
+
+void menu ( )
+  {
+    printf ("\nVoici les choix à faire. Choisissez l'option qui vous convient\n");
+    printf ("1: Pour ajouter des étudiants dans la liste\n");
+    printf ("2: Pour trier par nom\n");
+    printf ("3: Pour trier par prénom\n");
+    printf ("4: Pour trier par date de naissance\n");
+    printf ("5: Pour trier par adresse\n");
+    printf ("6: Pour supprimer un étudiant\n");
+    printf ("7: Pour modifier un étudiant\n");
+    printf ("8: Pour faire une recherche\n");
+  }
+
+void choix ( )
+  {
+      int option;
+      int n=0;
+      struct student u[50]; 
+      printf ("\nEntrez l'option que vous choisissez: ");
+      scanf ("%d", &option);
+      if (option == 1)
+        {
+            int n = nombre();
+            remplissage(u,n);
+            return;
+        }
+      else if (option==2)
+        {
+            lecture(u, &n);
+            tri_nom (u, n);
+            printf ("Tri effectué. Veuilez vérifier vos fichiers\n");
+            return;
+        }
+      else if (option==3)
+        {
+            lecture(u, &n);
+            tri_prenom (u, n);
+            printf ("Tri effectué. Veuilez vérifier vos fichiers\n");
+            return;
+        }
+      else if (option==4)
+        {
+            lecture(u, &n);
+            tri_birthday (u, n);
+            printf ("Tri effectué. Veuilez vérifier vos fichiers\n");
+            return;
+        }
+      else if (option==5)
+        {
+            lecture(u, &n);
+            tri_adresse (u, n);
+            printf ("Tri effectué. Veuilez vérifier vos fichiers\n");
+            return;
+        }
+      else if (option == 6)
+        {
+            lecture(u, &n);
+             supprimer (u,&n );
+            return; 
+        }
+      else if (option == 7)
+        {
+            lecture(u, &n);
+             modifier (u,n );
+             return;
+        }
+      else if (option == 8)
+        {
+            lecture(u, &n);
+             recherche (u,n );
+             return;
+        }
+    else 
+    {
+        printf ("Option incorrecte. Veuillez relancer le programme\n");
+        return;
+    }
+
+  }
+
+int main ( )
+    {
+        menu ( );
+        choix ( );
+        return (0);
+    }
